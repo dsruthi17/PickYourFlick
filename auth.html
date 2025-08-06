@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PickYourFlick - Sign In / Sign Up</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .auth-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .auth-box {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.9),
+          rgba(237, 210, 245, 0.9)
+        );
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 400px;
+        backdrop-filter: blur(10px);
+      }
+      .auth-tabs {
+        display: flex;
+        margin-bottom: 30px;
+      }
+      .auth-tab {
+        flex: 1;
+        padding: 15px;
+        text-align: center;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        font-size: 16px;
+        font-family: cursive;
+        color: #430451;
+        transition: all 0.3s ease;
+      }
+      .auth-tab.active {
+        border-bottom-color: #430451;
+        color: #430451;
+        font-weight: bold;
+      }
+      .auth-form {
+        display: none;
+      }
+      .auth-form.active {
+        display: block;
+      }
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        color: #430451;
+        font-family: cursive;
+        font-weight: bold;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: cursive;
+        transition: border-color 0.3s ease;
+        box-sizing: border-box;
+      }
+      .form-group input:focus {
+        outline: none;
+        border-color: #430451;
+      }
+      .auth-btn {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #430451, #67118d);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-family: cursive;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+      .auth-btn:hover {
+        transform: translateY(-2px);
+      }
+      .user-type {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      .user-type label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        cursor: pointer;
+      }
+      .error-message {
+        color: #e74c3c;
+        text-align: center;
+        margin-top: 10px;
+        font-family: cursive;
+      }
+      .success-message {
+        color: #27ae60;
+        text-align: center;
+        margin-top: 10px;
+        font-family: cursive;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="1.png" width="200px" height="200px" />
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="🔍 Search...."
+        id="globalSearch"
+      />
+      <div class="header-right">
+        <a href="watchlist.html"><i class="fa-solid fa-bookmark"></i></a>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="movies.html">Movie</a>
+        <a href="dramas.html">Drama</a>
+        <a href="animes.html">Anime</a>
+        <a href="auth.html" class="active">Signup/Signin</a>
+        <div id="userMenu" style="display: none">
+          <span id="welcomeUser"></span>
+          <a href="#" id="logoutBtn">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="auth-container">
+      <div class="auth-box">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="showForm('signin')">
+            Sign In
+          </button>
+          <button class="auth-tab" onclick="showForm('signup')">Sign Up</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form class="auth-form active" id="signinForm">
+          <div class="form-group">
+            <label for="signinEmail">Email:</label>
+            <input type="email" id="signinEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="signinPassword">Password:</label>
+            <input type="password" id="signinPassword" required />
+          </div>
+          <button type="submit" class="auth-btn">Sign In</button>
+          <div id="signinMessage"></div>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form class="auth-form" id="signupForm">
+          <div class="form-group">
+            <label for="signupName">Full Name:</label>
+            <input type="text" id="signupName" required />
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email:</label>
+            <input type="email" id="signupEmail" required />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password:</label>
+            <input type="password" id="signupPassword" required minlength="6" />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password:</label>
+            <input type="password" id="confirmPassword" required />
+          </div>
+          <input type="hidden" name="userType" value="user" />
+          <button type="submit" class="auth-btn">Sign Up</button>
+          <div id="signupMessage"></div>
+        </form>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="search.js"></script>
+  </body>
+</html>

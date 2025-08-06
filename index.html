@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PickYourFlick</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link href="path/to/font-awesome/css/all.min.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <img src="1.png" width="200px" height="200px" />
+      <input type="text" class="search-bar" placeholder="🔍 Search...." />
+      <div class="header-right">
+        <a href="watchlist.html"><i class="fa-solid fa-bookmark"></i></a>
+        <a href="index.html" class="active"> Home </a>
+        <a href="about.html">About</a>
+        <a href="movies.html">Movie</a>
+        <a href="dramas.html">Drama</a>
+        <a href="animes.html">Anime</a>
+        <a href="auth.html">Signup/Signin</a>
+        <div id="userMenu" style="display: none">
+          <span id="welcomeUser"></span>
+          <a href="#" id="logoutBtn">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Latest Additions Section -->
+    <div class="latest-additions" id="latestAdditions" style="display: none">
+      <div class="latest-container">
+        <h3><i class="fas fa-sparkles"></i> Latest Additions</h3>
+        <div class="latest-wrapper" id="latestWrapper"></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="container">
+        <div class="section">
+          <div class="section-header">
+            <h2><u>Movies</u></h2>
+            <a href="movies.html" class="view-all-btn">View All Movies →</a>
+          </div>
+          <div class="scroll-container">
+            <button
+              class="scroll-btn scroll-left"
+              onclick="scrollSection('movies', 'left')"
+            >
+              ‹
+            </button>
+            <div class="cards-wrapper" id="moviesWrapper">
+              <div class="card">
+                <img src="movies/Saripodhaa_Sanivaaram.jpg" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Saripodhaa Sanivaaram</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img src="movies/Double_iSmart.jpg" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Double iSmart</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img
+                  src="movies/Jailer_2023_Tamil_film_poster.jpg"
+                  alt="Avatar"
+                />
+                <div class="container">
+                  <h5><b>Jailer</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img src="movies/Leo_(2023_Indian_film).jpg" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Leo</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img src="movies/Manjummel_Boys_poster.jpg" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Manjummel Boys</b></h5>
+                </div>
+              </div>
+            </div>
+            <button
+              class="scroll-btn scroll-right"
+              onclick="scrollSection('movies', 'right')"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="section">
+          <div class="section-header">
+            <h2><u>Dramas</u></h2>
+            <a href="dramas.html" class="view-all-btn">View All Dramas →</a>
+          </div>
+          <div class="scroll-container">
+            <button
+              class="scroll-btn scroll-left"
+              onclick="scrollSection('dramas', 'left')"
+            >
+              ‹
+            </button>
+            <div class="cards-wrapper" id="dramasWrapper">
+              <div class="card">
+                <img src="dramas/My_Demon.jpg" alt="Avatar" />
+                <div class="container">
+                  <h5><b>My Demon</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img src="dramas/Love_Next_Door_poster.png" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Love Next Door</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img src="dramas/Lovely_Runner.png" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Lovely Runner</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img src="dramas/Hidden_Love_2023_TV_series.jpg" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Hidden Love</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img
+                  src="dramas/Amidst_a_Snowstorm_of_Love_poster.jpg"
+                  alt="Avatar"
+                />
+                <div class="container">
+                  <h5><b>Amidst a Snowstorm of Love</b></h5>
+                </div>
+              </div>
+            </div>
+            <button
+              class="scroll-btn scroll-right"
+              onclick="scrollSection('dramas', 'right')"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="section">
+          <div class="section-header">
+            <h2><u>Anime</u></h2>
+            <a href="animes.html" class="view-all-btn">View All Anime →</a>
+          </div>
+          <div class="scroll-container">
+            <button
+              class="scroll-btn scroll-left"
+              onclick="scrollSection('animes', 'left')"
+            >
+              ‹
+            </button>
+            <div class="cards-wrapper" id="animesWrapper">
+              <div class="card">
+                <img src="anime/Death_Note_Vol_1.jpg" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Death Note</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img
+                  src="anime/Demon_Slayer_-_Kimetsu_no_Yaiba,_volume_1.jpg"
+                  alt="Avatar"
+                />
+                <div class="container">
+                  <h5><b>Demon Slayer</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img src="anime/Your_Name_poster.png" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Your Name</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img src="anime/Garden_of_Words_poster.png" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Garden of Words</b></h5>
+                </div>
+              </div>
+              <div class="card">
+                <img src="anime/Weathering_with_You_Poster.jpg" alt="Avatar" />
+                <div class="container">
+                  <h5><b>Weathering with you</b></h5>
+                </div>
+              </div>
+            </div>
+            <button
+              class="scroll-btn scroll-right"
+              onclick="scrollSection('animes', 'right')"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="search.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

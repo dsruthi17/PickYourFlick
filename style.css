@@ -1,0 +1,1511 @@
+body {
+  background: linear-gradient(120deg, rgb(247, 220, 248), rgb(202, 127, 242));
+}
+
+header img {
+  height: auto;
+  max-width: 150px;
+  padding: 20px 0px 0px 0px;
+}
+
+header {
+  position: fixed;
+  top: 0px;
+  width: 98%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  background-color: rgb(237, 210, 245);
+  box-shadow: 2px 2px 5px rgb(139, 120, 172);
+  padding: 10px 10px 10px 10px;
+  height: 50px;
+  z-index: 1000;
+  font-family: cursive;
+}
+
+header a {
+  float: left;
+  color: rgb(3, 0, 6);
+  text-align: center;
+  padding: 12px;
+  font-size: 18px;
+  line-height: 25px;
+  border-radius: 4px;
+}
+
+header a:hover {
+  color: rgb(196, 5, 120);
+}
+
+header a.active {
+  background-color: rgb(67, 11, 88);
+  color: rgb(255, 255, 255);
+}
+
+.header-right {
+  float: right;
+}
+
+@media screen and (max-width: 500px) {
+  .header a {
+    float: none;
+    display: block;
+    text-align: left;
+  }
+  .header-right {
+    float: none;
+  }
+}
+
+.search-bar {
+  flex-grow: 0;
+  border-radius: 15px;
+  width: 500px;
+  margin: 0 20px;
+  padding: 5px;
+  font-size: 16px;
+  font-family: cursive;
+}
+
+.content {
+  margin-top: 100px;
+  margin-left: 20px;
+  margin-right: 20px;
+  padding: 0 20px;
+  font-family: cursive;
+}
+
+.content .container .section .name {
+  font-weight: 50;
+  font-family: fantasy;
+  font-style: normal;
+  letter-spacing: 20px;
+  color: #430451;
+}
+
+/* Improved Card Styling - HOMEPAGE CARDS */
+.card {
+  background: linear-gradient(90deg, rgb(215, 209, 251), rgb(237, 197, 245));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  height: 320px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px;
+  position: relative;
+  cursor: pointer;
+}
+
+.card img {
+  width: 100%;
+  height: 280px;
+  border-radius: 10px 10px 0 0;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card .container {
+  width: 100%;
+  padding: 12px 0;
+  text-align: center;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  font-style: italic;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(-5px);
+}
+
+.card:hover img {
+  transform: scale(1.03);
+}
+
+.card:hover .container {
+  padding: 15px 0;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Individual Pages Container */
+.page-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+/* Movie/TV Show Detail Page */
+.detail-container {
+  display: flex;
+  flex-direction: row;
+  margin-top: 120px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.detail-poster {
+  width: 300px;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-right: 30px;
+}
+
+.detail-info {
+  flex: 1;
+}
+
+.detail-title {
+  color: #430451;
+  font-size: 2.5em;
+  margin-bottom: 15px;
+  font-family: fantasy;
+}
+
+.detail-meta {
+  display: flex;
+  margin-bottom: 20px;
+  font-family: cursive;
+}
+
+.detail-rating {
+  color: #f39c12;
+  font-weight: bold;
+  margin-right: 20px;
+}
+
+.detail-year {
+  color: #666;
+}
+
+.detail-overview {
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-family: cursive;
+}
+
+.detail-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.genre-badge {
+  background: #430451;
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-family: cursive;
+}
+
+/* Fix for individual pages layout */
+.movies-page .container,
+.tvshows-page .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Scrollable Sections */
+.latest-additions {
+  margin-top: 80px;
+  padding: 20px 0;
+  background: linear-gradient(
+    135deg,
+    rgba(67, 4, 81, 0.1),
+    rgba(103, 17, 141, 0.1)
+  );
+  border-bottom: 2px solid rgba(67, 4, 81, 0.2);
+}
+
+.latest-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.latest-container h3 {
+  color: #430451;
+  font-family: cursive;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+}
+
+.latest-container h3 i {
+  color: #f39c12;
+  margin-right: 10px;
+}
+
+.latest-wrapper {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.latest-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.latest-wrapper .card {
+  flex: 0 0 200px;
+  height: 300px;
+  margin: 0;
+  position: relative;
+}
+
+.latest-wrapper .card img {
+  height: 260px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 20px;
+}
+
+.section-header h2 {
+  margin: 0;
+  color: #430451;
+  font-family: cursive;
+}
+
+.view-all-btn {
+  background: linear-gradient(135deg, #430451, #67118d);
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-family: cursive;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(67, 4, 81, 0.3);
+}
+
+.view-all-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(67, 4, 81, 0.4);
+  color: white;
+}
+
+.scroll-container {
+  position: relative;
+  padding: 0 50px;
+}
+
+.cards-wrapper {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cards-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-wrapper .card {
+  flex: 0 0 220px;
+  margin: 0 10px;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #430451, #67118d);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(67, 4, 81, 0.3);
+}
+
+.scroll-btn:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 20px rgba(67, 4, 81, 0.4);
+}
+
+.scroll-left {
+  left: 10px;
+}
+
+.scroll-right {
+  right: 10px;
+}
+
+.latest-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-family: cursive;
+  font-weight: bold;
+  z-index: 5;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.watchlist-toggle {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.watchlist-toggle:hover {
+  background: rgba(67, 4, 81, 0.9);
+  transform: scale(1.1);
+}
+
+.watchlist-toggle.added {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+}
+
+.watchlist-toggle.added:hover {
+  background: linear-gradient(135deg, #c0392b, #a93226);
+}
+
+.watchlist-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 8px;
+  font-family: cursive;
+  z-index: 3000;
+  animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1001;
+  display: none;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.3s ease;
+}
+
+.suggestion-item:hover {
+  background-color: #f8f9fa;
+}
+
+.suggestion-item img {
+  margin-right: 12px;
+  border-radius: 4px;
+}
+
+.suggestion-info {
+  flex: 1;
+}
+
+.suggestion-title {
+  font-weight: bold;
+  color: #430451;
+  margin-bottom: 4px;
+}
+
+.suggestion-type {
+  font-size: 12px;
+  color: #666;
+}
+
+#searchResults {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 2000;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.search-results-container {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(237, 210, 245, 0.95)
+  );
+  border-radius: 15px;
+  max-width: 1000px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 30px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+}
+
+.search-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #430451;
+}
+
+.search-header h2 {
+  color: #430451;
+  font-family: cursive;
+  margin: 0;
+}
+
+.close-search {
+  background: #430451;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.close-search:hover {
+  transform: scale(1.1);
+}
+
+.search-info {
+  color: #666;
+  margin-bottom: 20px;
+  font-family: cursive;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.search-card {
+  background: linear-gradient(
+    135deg,
+    rgba(215, 209, 251, 0.8),
+    rgba(237, 197, 245, 0.8)
+  );
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.search-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.search-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.search-card-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.search-card-info h5 {
+  color: #430451;
+  margin-bottom: 8px;
+  font-family: cursive;
+}
+
+.search-card-info p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.rating {
+  color: #f39c12;
+  font-weight: bold;
+}
+
+.no-results {
+  text-align: center;
+  color: #666;
+  font-size: 18px;
+  margin: 40px 0;
+  font-family: cursive;
+}
+
+.media-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 2001;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-content {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95),
+    rgba(237, 210, 245, 0.95)
+  );
+  border-radius: 15px;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  width: 100%;
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+
+.close-modal {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: #430451;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.close-modal:hover {
+  transform: scale(1.1);
+}
+
+.media-details {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.media-poster {
+  width: 200px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.media-info {
+  flex: 1;
+}
+
+.media-info h2 {
+  color: #430451;
+  font-family: cursive;
+  margin-bottom: 15px;
+}
+
+.media-info p {
+  margin-bottom: 10px;
+  color: #333;
+  font-family: cursive;
+}
+
+.review-section {
+  background: rgba(255, 255, 255, 0.5);
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+}
+
+.review-section h3 {
+  color: #430451;
+  font-family: cursive;
+  margin-bottom: 15px;
+}
+
+.rating-input {
+  margin-bottom: 15px;
+}
+
+.rating-input label {
+  display: block;
+  margin-bottom: 5px;
+  color: #430451;
+  font-family: cursive;
+  font-weight: bold;
+}
+
+.rating-input select {
+  padding: 8px 12px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-family: cursive;
+}
+
+#userReview {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-family: cursive;
+  margin-bottom: 15px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.review-btn {
+  background: linear-gradient(135deg, #430451, #67118d);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-family: cursive;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.review-btn:hover {
+  transform: translateY(-2px);
+}
+
+.reviews-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.reviews-list h3 {
+  color: #430451;
+  font-family: cursive;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #430451;
+  padding-bottom: 8px;
+}
+
+.review-item {
+  background: rgba(255, 255, 255, 0.7);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #430451;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.review-header strong {
+  color: #430451;
+  font-family: cursive;
+}
+
+.review-rating {
+  color: #f39c12;
+  font-weight: bold;
+}
+
+.review-text {
+  color: #333;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.review-date {
+  color: #666;
+  font-size: 12px;
+}
+
+#userMenu {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#welcomeUser {
+  color: #430451;
+  font-family: cursive;
+  font-weight: bold;
+}
+
+.admin-review .review-header {
+  align-items: flex-start;
+}
+
+.admin-review .delete-btn {
+  margin-left: 10px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.review-group {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.review-group h3 {
+  color: #430451;
+  font-family: cursive;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #430451;
+}
+
+/* Individual page sections styling - SEPARATE from homepage */
+.individual-section,
+.individual-section2,
+.individual-section3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.individual-section h2,
+.individual-section2 h2,
+.individual-section3 h2 {
+  width: 100%;
+  text-align: center;
+  color: #430451;
+  font-family: cursive;
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #430451;
+}
+
+/* Enhanced individual page container styling */
+.individual-movies-page .container,
+.individual-tvshows-page .container,
+.individual-dramas-page .container,
+.individual-animes-page .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* Individual page cards styling - COMPLETELY SEPARATE from homepage */
+.individual-card {
+  background: linear-gradient(90deg, rgb(215, 209, 251), rgb(237, 197, 245));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  height: 320px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px;
+  position: relative;
+  cursor: pointer;
+}
+
+.individual-card img {
+  width: 100%;
+  height: 280px;
+  border-radius: 10px 10px 0 0;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.individual-card .container {
+  width: 100%;
+  padding: 12px 0;
+  text-align: center;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  font-style: italic;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+/* Individual page card hover effects */
+.individual-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(-5px);
+}
+
+.individual-card:hover img {
+  transform: scale(1.03);
+}
+
+.individual-card:hover .container {
+  padding: 15px 0;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Add watchlist buttons ONLY to individual page cards */
+.individual-card .watchlist-toggle {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.individual-card .watchlist-toggle:hover {
+  background: rgba(67, 4, 81, 0.9);
+  transform: scale(1.1);
+}
+
+.individual-card .watchlist-toggle.added {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+}
+
+.individual-card .watchlist-toggle.added:hover {
+  background: linear-gradient(135deg, #c0392b, #a93226);
+}
+
+/* Movies page - 5 cards per row layout */
+.individual-movies-page .section,
+.individual-movies-page .section2,
+.individual-movies-page .section3,
+.individual-movies-page .individual-section,
+.individual-movies-page .individual-section2,
+.individual-movies-page .individual-section3 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+  padding: 30px;
+  margin-bottom: 40px;
+  justify-items: center;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Movies page headings - full width */
+.individual-movies-page .section h2,
+.individual-movies-page .section2 h2,
+.individual-movies-page .section3 h2,
+.individual-movies-page .individual-section h2,
+.individual-movies-page .individual-section2 h2,
+.individual-movies-page .individual-section3 h2 {
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: center;
+  color: #430451;
+  font-family: cursive;
+  font-size: 2.5em;
+  margin: 0 0 30px 0;
+  padding-bottom: 20px;
+  border-bottom: 3px solid #430451;
+}
+
+/* Movies page cards - FIXED SIZE */
+.individual-movies-page .card,
+.individual-movies-page .individual-card {
+  background: linear-gradient(90deg, rgb(215, 209, 251), rgb(237, 197, 245));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  height: 320px;
+  width: 220px; /* FIXED WIDTH - same as homepage */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+.individual-movies-page .card img,
+.individual-movies-page .individual-card img {
+  width: 100%;
+  height: 280px;
+  border-radius: 10px 10px 0 0;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.individual-movies-page .card .container,
+.individual-movies-page .individual-card .container {
+  width: 100%;
+  padding: 12px 0;
+  text-align: center;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  font-style: italic;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.individual-movies-page .card:hover,
+.individual-movies-page .individual-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(-5px);
+}
+
+.individual-movies-page .card:hover img,
+.individual-movies-page .individual-card:hover img {
+  transform: scale(1.03);
+}
+
+.individual-movies-page .card:hover .container,
+.individual-movies-page .individual-card:hover .container {
+  padding: 15px 0;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Dramas page - 5 cards per row layout */
+.individual-dramas-page .section,
+.individual-dramas-page .section2,
+.individual-dramas-page .section3,
+.individual-dramas-page .individual-section,
+.individual-dramas-page .individual-section2,
+.individual-dramas-page .individual-section3 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+  padding: 30px;
+  margin-bottom: 40px;
+  justify-items: center;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Dramas page headings - full width */
+.individual-dramas-page .section h2,
+.individual-dramas-page .section2 h2,
+.individual-dramas-page .section3 h2,
+.individual-dramas-page .individual-section h2,
+.individual-dramas-page .individual-section2 h2,
+.individual-dramas-page .individual-section3 h2 {
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: center;
+  color: #430451;
+  font-family: cursive;
+  font-size: 2.5em;
+  margin: 0 0 30px 0;
+  padding-bottom: 20px;
+  border-bottom: 3px solid #430451;
+}
+
+/* Dramas page cards - FIXED SIZE */
+.individual-dramas-page .card,
+.individual-dramas-page .individual-card {
+  background: linear-gradient(90deg, rgb(215, 209, 251), rgb(237, 197, 245));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  height: 320px;
+  width: 220px; /* FIXED WIDTH - same as homepage */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+.individual-dramas-page .card img,
+.individual-dramas-page .individual-card img {
+  width: 100%;
+  height: 280px;
+  border-radius: 10px 10px 0 0;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.individual-dramas-page .card .container,
+.individual-dramas-page .individual-card .container {
+  width: 100%;
+  padding: 12px 0;
+  text-align: center;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  font-style: italic;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.individual-dramas-page .card:hover,
+.individual-dramas-page .individual-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(-5px);
+}
+
+.individual-dramas-page .card:hover img,
+.individual-dramas-page .individual-card:hover img {
+  transform: scale(1.03);
+}
+
+.individual-dramas-page .card:hover .container,
+.individual-dramas-page .individual-card:hover .container {
+  padding: 15px 0;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Animes page - 5 cards per row layout */
+.individual-animes-page .section,
+.individual-animes-page .section2,
+.individual-animes-page .section3,
+.individual-animes-page .individual-section,
+.individual-animes-page .individual-section2,
+.individual-animes-page .individual-section3 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 25px;
+  padding: 30px;
+  margin-bottom: 40px;
+  justify-items: center;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Animes page headings - full width */
+.individual-animes-page .section h2,
+.individual-animes-page .section2 h2,
+.individual-animes-page .section3 h2,
+.individual-animes-page .individual-section h2,
+.individual-animes-page .individual-section2 h2,
+.individual-animes-page .individual-section3 h2 {
+  grid-column: 1 / -1;
+  width: 100%;
+  text-align: center;
+  color: #430451;
+  font-family: cursive;
+  font-size: 2.5em;
+  margin: 0 0 30px 0;
+  padding-bottom: 20px;
+  border-bottom: 3px solid #430451;
+}
+
+/* Animes page cards - FIXED SIZE */
+.individual-animes-page .card,
+.individual-animes-page .individual-card {
+  background: linear-gradient(90deg, rgb(215, 209, 251), rgb(237, 197, 245));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  height: 320px;
+  width: 220px; /* FIXED WIDTH - same as homepage */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0;
+  position: relative;
+  cursor: pointer;
+}
+
+.individual-animes-page .card img,
+.individual-animes-page .individual-card img {
+  width: 100%;
+  height: 280px;
+  border-radius: 10px 10px 0 0;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.individual-animes-page .card .container,
+.individual-animes-page .individual-card .container {
+  width: 100%;
+  padding: 12px 0;
+  text-align: center;
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+  font-style: italic;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.individual-animes-page .card:hover,
+.individual-animes-page .individual-card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transform: translateY(-5px);
+}
+
+.individual-animes-page .card:hover img,
+.individual-animes-page .individual-card:hover img {
+  transform: scale(1.03);
+}
+
+.individual-animes-page .card:hover .container,
+.individual-animes-page .individual-card:hover .container {
+  padding: 15px 0;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Add watchlist buttons to all individual page cards */
+.individual-movies-page .card::before,
+.individual-dramas-page .card::before,
+.individual-animes-page .card::before {
+  content: "♡";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.individual-movies-page .card::before:hover,
+.individual-dramas-page .card::before:hover,
+.individual-animes-page .card::before:hover {
+  background: rgba(67, 4, 81, 0.9);
+  transform: scale(1.1);
+}
+
+/* Responsive design for all individual pages */
+@media (max-width: 1400px) {
+  .individual-movies-page .section,
+  .individual-movies-page .section2,
+  .individual-movies-page .section3,
+  .individual-movies-page .individual-section,
+  .individual-movies-page .individual-section2,
+  .individual-movies-page .individual-section3,
+  .individual-dramas-page .section,
+  .individual-dramas-page .section2,
+  .individual-dramas-page .section3,
+  .individual-dramas-page .individual-section,
+  .individual-dramas-page .individual-section2,
+  .individual-dramas-page .individual-section3,
+  .individual-animes-page .section,
+  .individual-animes-page .section2,
+  .individual-animes-page .section3,
+  .individual-animes-page .individual-section,
+  .individual-animes-page .individual-section2,
+  .individual-animes-page .individual-section3 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    padding: 25px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .individual-movies-page .section,
+  .individual-movies-page .section2,
+  .individual-movies-page .section3,
+  .individual-movies-page .individual-section,
+  .individual-movies-page .individual-section2,
+  .individual-movies-page .individual-section3,
+  .individual-dramas-page .section,
+  .individual-dramas-page .section2,
+  .individual-dramas-page .section3,
+  .individual-dramas-page .individual-section,
+  .individual-dramas-page .individual-section2,
+  .individual-dramas-page .individual-section3,
+  .individual-animes-page .section,
+  .individual-animes-page .section2,
+  .individual-animes-page .section3,
+  .individual-animes-page .individual-section,
+  .individual-animes-page .individual-section2,
+  .individual-animes-page .individual-section3 {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .individual-movies-page .section,
+  .individual-movies-page .section2,
+  .individual-movies-page .section3,
+  .individual-movies-page .individual-section,
+  .individual-movies-page .individual-section2,
+  .individual-movies-page .individual-section3,
+  .individual-dramas-page .section,
+  .individual-dramas-page .section2,
+  .individual-dramas-page .section3,
+  .individual-dramas-page .individual-section,
+  .individual-dramas-page .individual-section2,
+  .individual-dramas-page .individual-section3,
+  .individual-animes-page .section,
+  .individual-animes-page .section2,
+  .individual-animes-page .section3,
+  .individual-animes-page .individual-section,
+  .individual-animes-page .individual-section2,
+  .individual-animes-page .individual-section3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .individual-movies-page .card,
+  .individual-movies-page .individual-card,
+  .individual-dramas-page .card,
+  .individual-dramas-page .individual-card,
+  .individual-animes-page .card,
+  .individual-animes-page .individual-card {
+    height: 280px;
+  }
+
+  .individual-movies-page .card img,
+  .individual-movies-page .individual-card img,
+  .individual-dramas-page .card img,
+  .individual-dramas-page .individual-card img,
+  .individual-animes-page .card img,
+  .individual-animes-page .individual-card img {
+    height: 240px;
+  }
+
+  .individual-movies-page .section h2,
+  .individual-movies-page .section2 h2,
+  .individual-movies-page .section3 h2,
+  .individual-movies-page .individual-section h2,
+  .individual-movies-page .individual-section2 h2,
+  .individual-movies-page .individual-section3 h2,
+  .individual-dramas-page .section h2,
+  .individual-dramas-page .section2 h2,
+  .individual-dramas-page .section3 h2,
+  .individual-dramas-page .individual-section h2,
+  .individual-dramas-page .individual-section2 h2,
+  .individual-dramas-page .individual-section3 h2,
+  .individual-animes-page .section h2,
+  .individual-animes-page .section2 h2,
+  .individual-animes-page .section3 h2,
+  .individual-animes-page .individual-section h2,
+  .individual-animes-page .individual-section2 h2,
+  .individual-animes-page .individual-section3 h2 {
+    font-size: 2em;
+  }
+}
+
+@media (max-width: 480px) {
+  .individual-movies-page .section,
+  .individual-movies-page .section2,
+  .individual-movies-page .section3,
+  .individual-movies-page .individual-section,
+  .individual-movies-page .individual-section2,
+  .individual-movies-page .individual-section3,
+  .individual-dramas-page .section,
+  .individual-dramas-page .section2,
+  .individual-dramas-page .section3,
+  .individual-dramas-page .individual-section,
+  .individual-dramas-page .individual-section2,
+  .individual-dramas-page .individual-section3,
+  .individual-animes-page .section,
+  .individual-animes-page .section2,
+  .individual-animes-page .section3,
+  .individual-animes-page .individual-section,
+  .individual-animes-page .section2,
+  .individual-animes-page .section3,
+  .individual-animes-page .individual-section,
+  .individual-animes-page .individual-section2,
+  .individual-animes-page .individual-section3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .individual-movies-page .card,
+  .individual-movies-page .individual-card,
+  .individual-dramas-page .card,
+  .individual-dramas-page .individual-card,
+  .individual-animes-page .card,
+  .individual-animes-page .individual-card {
+    height: 240px;
+  }
+
+  .individual-movies-page .card img,
+  .individual-movies-page .individual-card img,
+  .individual-dramas-page .card img,
+  .individual-dramas-page .individual-card img,
+  .individual-animes-page .card img,
+  .individual-animes-page .individual-card img {
+    height: 200px;
+  }
+
+  .individual-movies-page .card .container,
+  .individual-movies-page .individual-card .container,
+  .individual-dramas-page .card .container,
+  .individual-dramas-page .individual-card .container,
+  .individual-animes-page .card .container,
+  .individual-animes-page .individual-card .container {
+    font-size: 14px;
+    padding: 8px 0;
+  }
+
+  .individual-movies-page .section h2,
+  .individual-movies-page .section2 h2,
+  .individual-movies-page .section3 h2,
+  .individual-movies-page .individual-section h2,
+  .individual-movies-page .individual-section2 h2,
+  .individual-movies-page .individual-section3 h2,
+  .individual-dramas-page .section h2,
+  .individual-dramas-page .section2 h2,
+  .individual-dramas-page .section3 h2,
+  .individual-dramas-page .individual-section h2,
+  .individual-dramas-page .individual-section2 h2,
+  .individual-dramas-page .individual-section3 h2,
+  .individual-animes-page .section h2,
+  .individual-animes-page .section2 h2,
+  .individual-animes-page .section3 h2,
+  .individual-animes-page .individual-section h2,
+  .individual-animes-page .individual-section2 h2,
+  .individual-animes-page .individual-section3 h2 {
+    font-size: 1.6em;
+  }
+}

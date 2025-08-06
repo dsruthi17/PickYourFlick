@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PickYourFlick - Test Features</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .test-container {
+        margin-top: 120px;
+        padding: 20px;
+        max-width: 800px;
+        margin-left: auto;
+        margin-right: auto;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      }
+      .test-section {
+        margin-bottom: 30px;
+        padding: 20px;
+        background: rgba(237, 210, 245, 0.3);
+        border-radius: 10px;
+      }
+      .test-section h3 {
+        color: #430451;
+        font-family: cursive;
+        margin-bottom: 15px;
+      }
+      .test-btn {
+        background: linear-gradient(135deg, #430451, #67118d);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-family: cursive;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .test-info {
+        background: #e8f5e8;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        font-family: cursive;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="1.png" width="200px" height="200px" />
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="🔍 Search...."
+        id="globalSearch"
+      />
+      <div class="header-right">
+        <a href="watchlist.html"><i class="fa-solid fa-bookmark"></i></a>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="movies.html">Movie</a>
+        <a href="dramas.html">Drama</a>
+        <a href="animes.html">Anime</a>
+        <a href="auth.html">Signup/Signin</a>
+        <div id="userMenu" style="display: none">
+          <span id="welcomeUser"></span>
+          <a href="#" id="logoutBtn">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="test-container">
+      <h1 style="color: #430451; font-family: cursive; text-align: center">
+        PickYourFlick Features Test
+      </h1>
+
+      <div class="test-section">
+        <h3>🔍 Search Functionality</h3>
+        <p>
+          Test the search feature by typing in the search bar above. Try
+          searching for:
+        </p>
+        <ul>
+          <li>"Naruto" - should show anime results</li>
+          <li>"Queen of Tears" - should show drama results</li>
+          <li>"Saripodhaa" - should show movie results</li>
+        </ul>
+        <div class="test-info">
+          ✅ Search should work with auto-suggestions and detailed view on click
+        </div>
+      </div>
+
+      <div class="test-section">
+        <h3>🏠 New Homepage Features</h3>
+        <p>Test the improved homepage design:</p>
+        <button class="test-btn" onclick="window.location.href='index.html'">
+          View New Homepage
+        </button>
+        <div class="test-info">
+          <strong>New Features:</strong><br />
+          ✨ Latest Additions section at top<br />
+          🎬 Horizontal scrolling for each category<br />
+          👆 "View All" buttons for each section<br />
+          🏷️ "NEW" badges for recently added content<br />
+          📱 Touch/swipe support on mobile
+        </div>
+      </div>
+
+      <div class="test-section">
+        <h3>� Watchlist System</h3>
+        <p>
+          Test the watchlist functionality for saving content to watch later.
+        </p>
+        <div class="test-info">
+          <strong>How to test:</strong><br />
+          1. Sign in with any user account<br />
+          2. Navigate to any page with content cards<br />
+          3. Click the bookmark button (🔖) on any card<br />
+          4. Check the watchlist page via the header bookmark icon<br />
+          5. Try removing items from the watchlist<br />
+          <br />
+          <strong>Features:</strong><br />
+          • Personal watchlists per user account<br />
+          • Add/remove items with visual feedback<br />
+          • Dedicated watchlist page with grid layout<br />
+          • Click cards to view details<br />
+          • Persistent storage across sessions
+        </div>
+        <button
+          class="test-btn"
+          onclick="window.location.href='watchlist.html'"
+        >
+          Open Watchlist Page
+        </button>
+        <button class="test-btn" onclick="window.location.href='index.html'">
+          Test on Homepage
+        </button>
+      </div>
+
+      <div class="test-section">
+        <h3>�👥 Authentication System</h3>
+        <p>Test user registration and admin login:</p>
+        <button class="test-btn" onclick="window.location.href='auth.html'">
+          Go to Sign Up/Sign In
+        </button>
+        <div class="test-info">
+          <strong>Admin Login:</strong> admin@pickyourflick.com / admin123<br />
+          <strong>Regular User:</strong> Create new account (admin registration
+          blocked)
+        </div>
+      </div>
+
+      <div class="test-section">
+        <h3>🛠️ Admin Panel</h3>
+        <p>Test admin functionality (login as admin first):</p>
+        <button class="test-btn" onclick="testAdminAccess()">
+          Test Admin Access
+        </button>
+        <div class="test-info">
+          ✅ Should redirect to admin panel if logged in as admin<br />
+          ❌ Should show access denied if not admin
+        </div>
+      </div>
+
+      <div class="test-section">
+        <h3>⭐ Review System</h3>
+        <p>Test review functionality:</p>
+        <ol>
+          <li>Sign in as regular user</li>
+          <li>Click on any movie/drama/anime card</li>
+          <li>Add a review and rating</li>
+          <li>Check if review appears</li>
+        </ol>
+        <div class="test-info">✅ Only logged-in users can add reviews</div>
+      </div>
+
+      <div class="test-section">
+        <h3>📊 Custom Media Test</h3>
+        <p>Test custom media visibility:</p>
+        <button class="test-btn" onclick="addTestMedia()">
+          Add Test Movie
+        </button>
+        <button class="test-btn" onclick="checkCustomMedia()">
+          Check Custom Media
+        </button>
+        <div id="customMediaResult" class="test-info" style="display: none">
+          Custom media count will appear here...
+        </div>
+      </div>
+
+      <div class="test-section">
+        <h3>📱 Responsive Design</h3>
+        <p>Test responsive features:</p>
+        <button class="test-btn" onclick="testResponsive()">
+          Test Mobile View
+        </button>
+        <div class="test-info">
+          Try resizing the browser window to test mobile responsiveness
+        </div>
+      </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="search.js"></script>
+    <script src="script.js"></script>
+    <script>
+      function testAdminAccess() {
+        const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+        if (currentUser && currentUser.type === "admin") {
+          window.location.href = "admin.html";
+        } else {
+          alert(
+            "Please login as admin first. Go to auth.html and use:\nEmail: admin@pickyourflick.com\nPassword: admin123"
+          );
+        }
+      }
+
+      function addTestMedia() {
+        // Add a test movie to localStorage
+        let customMedia = JSON.parse(localStorage.getItem("customMedia")) || {
+          movies: [],
+          dramas: [],
+          animes: [],
+        };
+
+        const testMovie = {
+          id: "test_" + Date.now(),
+          title: "Test Movie " + Date.now(),
+          image:
+            "https://via.placeholder.com/200x300/430451/ffffff?text=Test+Movie",
+          category: "Test",
+          type: "movie",
+          description: "This is a test movie added programmatically",
+          addedBy: "test",
+          addedAt: new Date().toISOString(),
+        };
+
+        customMedia.movies.push(testMovie);
+        localStorage.setItem("customMedia", JSON.stringify(customMedia));
+
+        // Refresh the search system
+        if (window.searchSystem) {
+          window.searchSystem.mediaData.movies.push(testMovie);
+        }
+
+        alert("Test movie added! Check the homepage or movies page to see it.");
+      }
+
+      function checkCustomMedia() {
+        const customMedia = JSON.parse(localStorage.getItem("customMedia")) || {
+          movies: [],
+          dramas: [],
+          animes: [],
+        };
+        const result = document.getElementById("customMediaResult");
+
+        result.innerHTML = `
+                <strong>Custom Media Count:</strong><br>
+                Movies: ${customMedia.movies.length}<br>
+                Dramas: ${customMedia.dramas.length}<br>
+                Animes: ${customMedia.animes.length}<br>
+                <br>
+                <strong>Recent Movies:</strong><br>
+                ${
+                  customMedia.movies
+                    .slice(-3)
+                    .map((m) => m.title)
+                    .join("<br>") || "None"
+                }
+            `;
+        result.style.display = "block";
+      }
+
+      function testResponsive() {
+        alert(
+          "Resize your browser window to see responsive design in action!\n\nFeatures:\n- Mobile-friendly navigation\n- Responsive card layout\n- Touch-friendly buttons\n- Optimized modal views"
+        );
+      }
+    </script>
+  </body>
+</html>
